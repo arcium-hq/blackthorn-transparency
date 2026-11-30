@@ -25,8 +25,15 @@ A statement names each model by its weights digest: blackthorn-verify's SHA-256 
 
 | Weights digest | Model |
 | --- | --- |
-| `34a1dde68b39bba474caceb334bedb57f2a6fdc8aff61e83096ca06622d12262` | Qwen 3.8 27B Abliterated, FP8 (`qwen3.8-27b-bllm`) |
+| `34a1dde68b39bba474caceb334bedb57f2a6fdc8aff61e83096ca06622d12262` | Qwen 3.8 27B Abliterated, FP8 (`qwen3.8-27b-bllm`): [arcium-hq/qwen3.8-27b-bllm](https://huggingface.co/arcium-hq/qwen3.8-27b-bllm) |
 | `2844a322ec7b9d7811fc061b70b928dceb21d02d77151a4dfab96bdf65eed1cd` | Qwen 3.8 27B, FP8 |
+
+To recompute a digest, download the model's exported weights file from its link and run the `weights_digest.py` published next to it. The file is a 36-byte header starting with `BLW2`, then the body the engine loads, and the digest is over the body, in 1 MiB leaves:
+
+```
+leaf_i = SHA-256(body[i MiB .. (i+1) MiB])        (the last one shorter)
+digest = SHA-256("bllm weights v1\0" ‖ body length as u64 little-endian ‖ leaf_0 ‖ leaf_1 ‖ …)
+```
 
 `<policy sha256>` is the digest the parties sign: SHA-256 over `bllm gateway policy v1`, a zero byte, then `policy.txt`.
 
