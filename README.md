@@ -25,6 +25,7 @@ A statement names each model by its weights digest: blackthorn-verify's SHA-256 
 
 | Weights digest | Model |
 | --- | --- |
+| `23b64da8ce48386344545a00c58496b312f9e3bc6f9e838623511d084ffeb201` | Qwen4-35B-A3B Abliterated, FP8 + MTP (`qwen4-35b-a3b-bllm`): [Jaython/Qwen4-35B-A3B-FP8-Uncensored](https://huggingface.co/Jaython/Qwen4-35B-A3B-FP8-Uncensored/tree/48d7937b3545e93f8289e683b8aca0e83b1a2456) |
 | `1a7976cb69a96d3e3613dcf744617910614481a743f200225a05933d5a7c2154` | Qwen4-35B-A3B, FP8 + MTP (`qwen4-35b-a3b-bllm`) |
 | `34a1dde68b39bba474caceb334bedb57f2a6fdc8aff61e83096ca06622d12262` | Qwen 3.8 27B Abliterated, FP8 (`qwen3.8-27b-bllm`): [arcium-hq/qwen3.8-27b-bllm](https://huggingface.co/arcium-hq/qwen3.8-27b-bllm) |
 | `2844a322ec7b9d7811fc061b70b928dceb21d02d77151a4dfab96bdf65eed1cd` | Qwen 3.8 27B, FP8 |
