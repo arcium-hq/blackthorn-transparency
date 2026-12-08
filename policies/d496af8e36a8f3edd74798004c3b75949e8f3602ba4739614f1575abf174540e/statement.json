@@ -1,0 +1,20 @@
+{
+  "format": "blackthorn-release/1",
+  "policy_sha256": "d496af8e36a8f3edd74798004c3b75949e8f3602ba4739614f1575abf174540e",
+  "parties": [
+    "1b883e5e7630dbdaadf98b3e8af085b361fcdb9536be60766c483650e2fad6e1",
+    "3949a1c05ed361a648c28efa0e8d09584e413f25daa4589699a869dffeb7d58e",
+    "78f340eb309ceeac89bfadf8ba7395f944b99696c4da65df0fffcf3b110c1c3b"
+  ],
+  "hosts": [
+    "bt-api.arcium.com"
+  ],
+  "models": [
+    "1a7976cb69a96d3e3613dcf744617910614481a743f200225a05933d5a7c2154"
+  ],
+  "model_names": {
+    "1a7976cb69a96d3e3613dcf744617910614481a743f200225a05933d5a7c2154": "Qwen4-35B-A3B, FP8 + MTP (qwen4-35b-a3b-bllm)"
+  },
+  "source_revision": "5bec038",
+  "released": "2026-12-08"
+}
