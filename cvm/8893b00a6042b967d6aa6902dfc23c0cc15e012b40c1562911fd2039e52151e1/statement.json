@@ -1,0 +1,40 @@
+{
+  "format": "blackthorn-cvm-release/1",
+  "release_sha256": "8893b00a6042b967d6aa6902dfc23c0cc15e012b40c1562911fd2039e52151e1",
+  "hosts": [
+    "bt-api.arcium.com"
+  ],
+  "tee": "intel-tdx",
+  "measurements": {
+    "mrtd": "23b77ad83242eabef27187443df266c261ab959fbcde0729521b879315d8ef48ab697dcd8d3b0fbf2ff7afd38f970ff8",
+    "rtmr0": "d9b38634025ab2eceec98ad95c6d589a68892d6755c94a248582feeafd6a27722d8fcc19564c4d71f58ea6f76fd06745",
+    "rtmr1": "dc26aab111d74fb3e36bf597bc19fbd9c152183237fcebe5b362007fa8a6135b0a7cb172de3a0815a9ec1fcac4f889b7",
+    "rtmr2": "89e9ae1afb1eaacdcb2d0dcd062c3640a565a30564f3e96f7127ed870f8a2eb4de65b777cb92073cb82a0471ada76abd",
+    "rtmr3": "58dc55d3f02e986c7b04a45e2124b7fda0f62d1e06afddaa1d1e62f64ca069465e1303797a900262facbbf4f015689da"
+  },
+  "config_sha256": "a9eea3e1ec10ec1994e88f7dcdd777486925275752f8f7d5d0e84bc04132c79d",
+  "gpus": {
+    "count": 4,
+    "driver": [
+      "595.91.07"
+    ],
+    "vbios": [
+      "97.10.64.00.0C"
+    ]
+  },
+  "models": [
+    {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+      "weights_manifest_sha256": "9015e4be3b6871e9a27178457a8af4aba2f01a2b75cfab298b29f9334231a86a",
+      "weights_verity_roothash": "e5ebcd165ab1231348556cf8410435764373c9f416ee5c85c7f1aefb41fa8a85",
+      "image": "vllm/vllm-openai:v0.35.0@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff"
+    }
+  ],
+  "allowlist": {
+    "version": 42,
+    "sha256": "bd1c4a0384a6256b4617cbb4168256c36f20575d9dbaa60d59aae79d42b05211"
+  },
+  "source_revision": "79c25a24a5970f062afd1c658c79a2ce3b941050",
+  "released": "2026-12-21"
+}
