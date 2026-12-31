@@ -31,7 +31,8 @@ In CVM mode a model runs in a confidential VM (Intel TDX) on NVIDIA GPUs. A rele
 - `gpus`: how many, and the driver and VBIOS versions accepted;
 - `models`: each model's Hugging Face commit, the digests of its weights, and the container image that serves it;
 - `allowlist`: the version and SHA-256 of the owner-signed allowlist that admitted the node. The API serves it at `/v1/allowlist`, with an API key;
-- `source_revision`: the commit the VM's image was built from, as Arcium states it. The repository is private.
+- `source_revision`: the commit the VM's image was built from, as Arcium states it. The repository is private;
+- `released`: the day the owner signed the allowlist that first admitted it.
 
 `<release sha256>` is SHA-256 over `blackthorn cvm release v1`, a zero byte, then the five measurements as raw bytes, 48 each, in the order above. So a quote alone leads to its entry:
 
