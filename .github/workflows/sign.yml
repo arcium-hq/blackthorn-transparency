@@ -1,8 +1,9 @@
 name: Sign
 
-# Signs every policies/<digest>/statement.json that has no bundle yet, with a
-# short-lived Sigstore certificate for this workflow's identity, into Sigstore's
-# public transparency log (Rekor), and commits the bundle next to it:
+# Signs every policies/<digest>/statement.json and cvm/<digest>/statement.json that
+# has no bundle yet, with a short-lived Sigstore certificate for this workflow's
+# identity, into Sigstore's public transparency log (Rekor), and commits the
+# bundle next to it:
 #   identity  https://github.com/arcium-hq/blackthorn-transparency/.github/workflows/sign.yml@refs/heads/main
 #   issuer    https://token.actions.githubusercontent.com
 # signing-config.json picks Rekor v1 (rekor.sigstore.dev), whose signed entry
@@ -10,7 +11,7 @@ name: Sign
 on:
   push:
     branches: [main]
-    paths: ["policies/*/statement.json"]
+    paths: ["policies/*/statement.json", "cvm/*/statement.json"]
   workflow_dispatch:
 
 permissions:
@@ -32,19 +33,22 @@ jobs:
       - name: Sign new statements
         run: |
           set -euo pipefail
+          shopt -s nullglob
           signed=()
-          for statement in policies/*/statement.json; do
+          for statement in policies/*/statement.json cvm/*/statement.json; do
             bundle="${statement%.json}.sigstore.json"
             [ -e "$bundle" ] && continue
+            # Rekor keeps an entry for good: a CVM statement under the wrong digest doesn't go in.
+            if [[ "$statement" = cvm/* ]]; then ./add-cvm-release.py --check "$statement"; fi
             cosign sign-blob --yes --signing-config signing-config.json --bundle "$bundle" "$statement"
             cosign verify-blob "$statement" --bundle "$bundle" \
               --certificate-identity "https://github.com/${GITHUB_REPOSITORY}/.github/workflows/sign.yml@refs/heads/main" \
               --certificate-oidc-issuer https://token.actions.githubusercontent.com
+            git add "$bundle"
             signed+=("$(basename "$(dirname "$statement")")")
           done
           [ ${#signed[@]} -gt 0 ] || { echo "nothing to sign"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add policies
           git commit -m "Sign ${signed[*]}"
           git push

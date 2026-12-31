@@ -17,7 +17,29 @@ policies/<policy sha256>/
   policy.txt              the policy text, as the host serves it at /v1/attestation/policy
   statement.json          the release: policy digest, party keys, hosts, models
   statement.sigstore.json the Sigstore bundle: certificate, signature, Rekor entry
+cvm/<release sha256>/     a release of a CVM node (see below)
+  statement.json          the release: measurements, config, GPUs, models
+  statement.sigstore.json the Sigstore bundle
 ```
+
+## CVM releases
+
+In CVM mode a model runs in a confidential VM (Intel TDX) on NVIDIA GPUs. A release in `cvm/` is what one such node runs, by what the hardware measures of it. Nodes measure differently, so each has its own entry, with:
+
+- `measurements`: the VM's `MRTD` and `RTMR0` to `RTMR3`, as in the node's TDX quote;
+- `config_sha256`: the digest of the configuration measured into `RTMR3`;
+- `gpus`: how many, and the driver and VBIOS versions accepted;
+- `models`: each model's Hugging Face commit, the digests of its weights, and the container image that serves it;
+- `allowlist`: the version and SHA-256 of the owner-signed allowlist that admitted the node. The API serves it at `/v1/allowlist`, with an API key;
+- `source_revision`: the commit the VM's image was built from, as Arcium states it. The repository is private.
+
+`<release sha256>` is SHA-256 over `blackthorn cvm release v1`, a zero byte, then the five measurements as raw bytes, 48 each, in the order above. So a quote alone leads to its entry:
+
+```sh
+(printf 'blackthorn cvm release v1\0'; jq -j '.measurements | .mrtd, .rtmr0, .rtmr1, .rtmr2, .rtmr3' statement.json | xxd -r -p) | sha256sum
+```
+
+`blackthorn --mode cvm verify` checks a node against the allowlist, not yet against this log. The [CVM attestation specification](https://docs.arcium.com/blackthorn/cvm-attestation) says how to check a quote, and how to recompute the weights' digests.
 
 ## Models
 
@@ -60,7 +82,9 @@ To see every release ever signed, search Rekor for that identity, for example wi
 
 ## What it shows, and what it doesn't
 
-It shows that every policy and set of party keys the client accepts was published, permanently, by this repository's workflow. It doesn't show that a policy is a good one: that is for you, and anyone else, to read. Nor does it show how the parties are run: that is in the trust model of Blackthorn's docs.
+For Sealed, it shows that every policy and set of party keys the client accepts was published, permanently, by this repository's workflow. It doesn't show that a policy is a good one: that is for you, and anyone else, to read. Nor does it show how the parties are run: that is in the trust model of Blackthorn's docs.
+
+For CVM, it shows that what a node measures was published, permanently, by this repository's workflow. It doesn't show what that software does, or prove which source it was built from. A node that isn't logged doesn't fail the client's checks yet.
 
 ## Adding a release
 
@@ -69,4 +93,12 @@ It shows that every policy and set of party keys the client accepts was publishe
 git add policies && git commit && git push
 ```
 
-The push runs [`sign.yml`](.github/workflows/sign.yml), which signs the new statement and commits its bundle. A release goes into the log before the hosted API serves it.
+A CVM release, from a live node that `blackthorn` has verified (once per node; it needs an API key):
+
+```sh
+blackthorn --mode cvm verify --save bundle.json
+./add-cvm-release.py bundle.json --source-revision <rev>
+git add cvm && git commit && git push
+```
+
+The push runs [`sign.yml`](.github/workflows/sign.yml), which signs the new statement and commits its bundle. A Sealed release goes into the log before the hosted API serves it; a CVM release once a node runs it, as its entry is made from the node's own evidence.
